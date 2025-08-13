@@ -64,81 +64,81 @@ internal func serializeAutocompleteFilter(originalFiler: AutocompleteFilter?) ->
     }
 }
 
-internal func serializePlaceFields(originalFields: [String]) -> GMSPlaceField.ArrayLiteralElement {
-    var serializedPlaceFields: GMSPlaceField.ArrayLiteralElement = []
+internal func serializePlaceProperties(originalFields: [String]) -> [String] {
+    var serializedPlaceProperties: [String] = []
     
     for originalPlaceField in originalFields {
         switch originalPlaceField {
         case "addressComponents":
-            serializedPlaceFields.insert(GMSPlaceField.addressComponents)
+            serializedPlaceProperties.append(GMSPlaceProperty.addressComponents.rawValue)
         case "businessStatus":
-            serializedPlaceFields.insert(GMSPlaceField.businessStatus)
+            serializedPlaceProperties.append(GMSPlaceProperty.businessStatus.rawValue)
         case "coordinate":
-            serializedPlaceFields.insert(GMSPlaceField.coordinate)
+            serializedPlaceProperties.append(GMSPlaceProperty.coordinate.rawValue)
         case "curbsidePickup":
-            serializedPlaceFields.insert(GMSPlaceField.curbsidePickup)
+            serializedPlaceProperties.append(GMSPlaceProperty.curbsidePickup.rawValue)
         case "delivery":
-            serializedPlaceFields.insert(GMSPlaceField.delivery)
+            serializedPlaceProperties.append(GMSPlaceProperty.delivery.rawValue)
         case "dineIn":
-            serializedPlaceFields.insert(GMSPlaceField.dineIn)
+            serializedPlaceProperties.append(GMSPlaceProperty.dineIn.rawValue)
         case "formattedAddress":
-            serializedPlaceFields.insert(GMSPlaceField.formattedAddress)
+            serializedPlaceProperties.append(GMSPlaceProperty.formattedAddress.rawValue)
         case "iconBackgroundColor":
-            serializedPlaceFields.insert(GMSPlaceField.iconBackgroundColor)
+            serializedPlaceProperties.append(GMSPlaceProperty.iconBackgroundColor.rawValue)
         case "iconImageURL":
-            serializedPlaceFields.insert(GMSPlaceField.iconImageURL)
+            serializedPlaceProperties.append(GMSPlaceProperty.iconImageURL.rawValue)
         case "name":
-            serializedPlaceFields.insert(GMSPlaceField.name)
+            serializedPlaceProperties.append(GMSPlaceProperty.name.rawValue)
         case "openingHours":
-            serializedPlaceFields.insert(GMSPlaceField.openingHours)
+            serializedPlaceProperties.append(GMSPlaceProperty.openingHours.rawValue)
         case "phoneNumber":
-            serializedPlaceFields.insert(GMSPlaceField.phoneNumber)
+            serializedPlaceProperties.append(GMSPlaceProperty.phoneNumber.rawValue)
         case "photos":
-            serializedPlaceFields.insert(GMSPlaceField.photos)
+            serializedPlaceProperties.append(GMSPlaceProperty.photos.rawValue)
         case "placeID":
-            serializedPlaceFields.insert(GMSPlaceField.placeID)
+            serializedPlaceProperties.append(GMSPlaceProperty.placeID.rawValue)
         case "plusCode":
-            serializedPlaceFields.insert(GMSPlaceField.plusCode)
+            serializedPlaceProperties.append(GMSPlaceProperty.plusCode.rawValue)
         case "priceLevel":
-            serializedPlaceFields.insert(GMSPlaceField.priceLevel)
+            serializedPlaceProperties.append(GMSPlaceProperty.priceLevel.rawValue)
         case "rating":
-            serializedPlaceFields.insert(GMSPlaceField.rating)
+            serializedPlaceProperties.append(GMSPlaceProperty.rating.rawValue)
         case "reservable":
-            serializedPlaceFields.insert(GMSPlaceField.reservable)
+            serializedPlaceProperties.append(GMSPlaceProperty.reservable.rawValue)
         case "servesBeer":
-            serializedPlaceFields.insert(GMSPlaceField.servesBeer)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesBeer.rawValue)
         case "servesBreakfast":
-            serializedPlaceFields.insert(GMSPlaceField.servesBreakfast)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesBreakfast.rawValue)
         case "servesBrunch":
-            serializedPlaceFields.insert(GMSPlaceField.servesBrunch)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesBrunch.rawValue)
         case "servesDinner":
-            serializedPlaceFields.insert(GMSPlaceField.servesDinner)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesDinner.rawValue)
         case "servesLunch":
-            serializedPlaceFields.insert(GMSPlaceField.servesLunch)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesLunch.rawValue)
         case "servesVegetarianFood":
-            serializedPlaceFields.insert(GMSPlaceField.servesVegetarianFood)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesVegetarianFood.rawValue)
         case "servesWine":
-            serializedPlaceFields.insert(GMSPlaceField.servesWine)
+            serializedPlaceProperties.append(GMSPlaceProperty.servesWine.rawValue)
         case "takeout":
-            serializedPlaceFields.insert(GMSPlaceField.takeout)
+            serializedPlaceProperties.append(GMSPlaceProperty.takeout.rawValue)
         case "types":
-            serializedPlaceFields.insert(GMSPlaceField.types)
+            serializedPlaceProperties.append(GMSPlaceProperty.types.rawValue)
         case "userRatingsTotal":
-            serializedPlaceFields.insert(GMSPlaceField.userRatingsTotal)
+            serializedPlaceProperties.append(GMSPlaceProperty.userRatingsTotal.rawValue)
         case "utcOffsetMinutes":
-            serializedPlaceFields.insert(GMSPlaceField.utcOffsetMinutes)
+            serializedPlaceProperties.append(GMSPlaceProperty.utcOffsetMinutes.rawValue)
         case "viewport":
-            serializedPlaceFields.insert(GMSPlaceField.viewport)
+            serializedPlaceProperties.append(GMSPlaceProperty.viewport.rawValue)
         case "website":
-            serializedPlaceFields.insert(GMSPlaceField.website)
+            serializedPlaceProperties.append(GMSPlaceProperty.website.rawValue)
         case "wheelchairAccessibleEntrance":
-            serializedPlaceFields.insert(GMSPlaceField.wheelchairAccessibleEntrance)
+            serializedPlaceProperties.append(GMSPlaceProperty.wheelchairAccessibleEntrance.rawValue)
         default:
             continue
         }
     }
     
-    return serializedPlaceFields
+    return serializedPlaceProperties
 }
 
 internal func hexStringFromColor(color: UIColor) -> String {
@@ -233,7 +233,7 @@ internal func getPlaceDictionary(place: GMSPlace) -> [String: Any?] {
         }
         
         if let weekdayText = openingHours.weekdayText {
-            openingHoursDictionary["weekdayText"] = openingHours.weekdayText
+            openingHoursDictionary["weekdayText"] = weekdayText
         }
         
         placeDictionary["openingHours"] = openingHoursDictionary

@@ -17,3 +17,9 @@ You will be able to use the Google Places API with no effort, with a well-docume
 ## API documentation
 
 Current API documentation is available [here](https://devpgcs.github.io/expo-google-places/).
+
+## Migration to New Places SDK
+
+The iOS implementation has been migrated to the new [Places SDK for iOS (New)](https://developers.google.com/maps/documentation/places/ios-sdk)
+
+**Required Action**: You must enable **"Places API (New)"** in your Google Cloud Console project. The JavaScript/TypeScript API remains unchanged for full backward compatibility.
